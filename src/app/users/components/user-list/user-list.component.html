@@ -1,62 +1,47 @@
-<!-- src/app/users/components/user-list/user-list.component.html -->
-<div class="card">
+<div class="card h-100 d-flex flex-column">
   <div class="card-header d-flex justify-content-between align-items-center">
     <h5 class="mb-0">Users</h5>
     <button class="btn btn-primary" (click)="onCreate()">
       <i class="bi bi-plus-lg me-1"></i> Add User
     </button>
   </div>
-  <div class="card-body">
-    <div *ngIf="isLoading" class="text-center py-4">
+
+  <div class="card-body d-flex flex-column" style="overflow: hidden;">
+    <!-- Loading Indicator -->
+    <div *ngIf="isLoading" class="d-flex justify-content-center align-items-center flex-grow-1">
       <div class="spinner-border text-primary" role="status">
         <span class="visually-hidden">Loading...</span>
       </div>
     </div>
 
+    <!-- Error Message -->
     <div *ngIf="error" class="alert alert-danger" role="alert">
       {{ error }}
     </div>
 
-    <div class="table-responsive" *ngIf="!isLoading">
-      <table class="table table-hover">
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Role</th>
-            <th>Status</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let user of users$ | async">
-            <td>{{ user.firstName }} {{ user.lastName }}</td>
-            <td>{{ user.email }}</td>
-            <td>{{ user.role }}</td>
-            <td>
-              <span class="badge" [ngClass]="{
-                'bg-success': user.status === 'Active',
-                'bg-secondary': user.status === 'Inactive'
-              }">
-                {{ user.status }}
-              </span>
-            </td>
-            <td>
-              <div class="btn-group btn-group-sm" role="group">
-                <button class="btn btn-outline-primary" (click)="onEdit(user.id)">
-                  <i class="bi bi-pencil"></i>
-                </button>
-                <button class="btn btn-outline-danger" (click)="onDelete(user.id)">
-                  <i class="bi bi-trash"></i>
-                </button>
-              </div>
-            </td>
-          </tr>
-          <tr *ngIf="(users$ | async)?.length === 0">
-            <td colspan="5" class="text-center">No users found</td>
-          </tr>
-        </tbody>
-      </table>
+    <!-- AG Grid -->
+    <div class="ag-theme-alpine flex-grow-1" style="width: 100%; height: 100%; min-height: 400px;" *ngIf="!isLoading && !error">
+      <ag-grid-angular
+        class="ag-theme-alpine"
+        style="width: 100%; height: 100%;"
+        [rowData]="rowData"
+        [columnDefs]="columnDefs"
+        [defaultColDef]="defaultColDef"
+        [animateRows]="true"
+        [pagination]="true"
+        [paginationPageSize]="10"
+        [domLayout]="'autoHeight'"
+        (gridReady)="onGridReady($event)"
+      ></ag-grid-angular>
+    </div>
+
+    <!-- No Data Message -->
+    <div *ngIf="!isLoading && !error && rowData.length === 0" class="text-center py-5">
+      <div class="text-muted">
+        <i class="bi bi-people display-4 d-block mb-3"></i>
+        <h5>No users found</h5>
+        <p class="mb-0">Click the 'Add User' button to create a new user.</p>
+      </div>
     </div>
   </div>
 </div>

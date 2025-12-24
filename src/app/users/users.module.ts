@@ -1,9 +1,10 @@
 // src/app/users/users.module.ts
-import { NgModule } from '@angular/core';
+import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Routes } from '@angular/router';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { AgGridModule } from 'ag-grid-angular';
 
 import { UserListComponent } from './components/user-list/user-list.component';
 import { UserDetailComponent } from './components/user-detail/user-detail.component';
@@ -25,8 +26,10 @@ const routes: Routes = [
     FormsModule,
     ReactiveFormsModule,
     NgbModule,
+    AgGridModule,
     RouterModule.forChild(routes)
   ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [UserService]
 })
 export class UsersModule { }

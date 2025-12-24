@@ -1,9 +1,10 @@
 
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { Observable, Subscription } from 'rxjs';
+import { Observable } from 'rxjs';
 import { User } from '../../models/user.model';
 import { UserService } from '../../services/user.service';
+import { ColDef, GridApi, GridReadyEvent } from 'ag-grid-community';
 
 @Component({
   selector: 'app-user-list',
@@ -11,27 +12,99 @@ import { UserService } from '../../services/user.service';
   styleUrls: ['./user-list.component.scss']
 })
 export class UserListComponent implements OnInit {
-  users$: Observable<User[]>;
-  isLoading = true;
-  error: string | null = null;
+  private gridApi!: GridApi;
+
+  // Default Column Definitions
+  public columnDefs: ColDef[] = [
+    { field: 'firstName', headerName: 'First Name', sortable: true, filter: true },
+    { field: 'lastName', headerName: 'Last Name', sortable: true, filter: true },
+    { field: 'email', headerName: 'Email', sortable: true, filter: true },
+    {
+      field: 'role',
+      headerName: 'Role',
+      sortable: true,
+      filter: true,
+      width: 120
+    },
+    {
+      field: 'status',
+      headerName: 'Status',
+      sortable: true,
+      filter: true,
+      width: 120,
+      cellClass: params => params.value === 'Active' ? 'text-success fw-bold' : 'text-secondary'
+    },
+    {
+      headerName: 'Actions',
+      field: 'id',
+      width: 150,
+      cellRenderer: (params: any) => {
+        const div = document.createElement('div');
+        div.className = 'btn-group btn-group-sm';
+
+        const editBtn = document.createElement('button');
+        editBtn.className = 'btn btn-outline-primary me-2';
+        editBtn.innerHTML = '<i class="bi bi-pencil"></i>';
+        editBtn.addEventListener('click', () => this.onEdit(params.value));
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.className = 'btn btn-outline-danger';
+        deleteBtn.innerHTML = '<i class="bi bi-trash"></i>';
+        deleteBtn.addEventListener('click', () => this.onDelete(params.value));
+
+        div.appendChild(editBtn);
+        div.appendChild(deleteBtn);
+        return div;
+      },
+      sortable: false,
+      filter: false
+    }
+  ];
+
+  // Default Column Types
+  public defaultColDef: ColDef = {
+    sortable: true,
+    filter: true,
+    resizable: true
+  };
+
+  // Row Data
+  public rowData: User[] = [];
+
+  // Loading and error states
+  public isLoading = true;
+  public error: string | null = null;
 
   constructor(
     private userService: UserService,
     private router: Router
-  ) {
-    this.users$ = this.userService.getUsers();
-  }
+  ) {}
 
   ngOnInit(): void {
-    this.users$ = this.userService.getUsers();
-    this.users$.subscribe({
-      next: () => this.isLoading = false,
+    this.loadUsers();
+  }
+
+  // Load users data
+  private loadUsers(): void {
+    this.isLoading = true;
+    this.userService.getUsers().subscribe({
+      next: (users) => {
+        this.rowData = users;
+        this.isLoading = false;
+      },
       error: (err) => {
         console.error('Error loading users:', err);
         this.error = 'Failed to load users. Please try again later.';
         this.isLoading = false;
       }
     });
+  }
+
+  // Grid ready event
+  onGridReady(params: GridReadyEvent): void {
+    this.gridApi = params.api;
+    // Auto-size all columns to fit the grid width
+    this.gridApi.sizeColumnsToFit();
   }
 
   onEdit(userId: number): void {
@@ -45,6 +118,10 @@ export class UserListComponent implements OnInit {
   onDelete(userId: number): void {
     if (confirm('Are you sure you want to delete this user?')) {
       this.userService.deleteUser(userId).subscribe({
+        next: () => {
+          // Refresh the grid after successful deletion
+          this.loadUsers();
+        },
         error: (err) => {
           console.error('Error deleting user:', err);
           alert('Failed to delete user. Please try again.');

@@ -21,44 +21,44 @@ export class UserService {
       // Default data
       this.users = [
         {
-      id: 1,
-      name: 'John Doe',
-      username: 'johndoe',
-      email: 'john.doe@company.com',
-      role: 'Administrator',
-      status: 'Active',
-      firstName: 'John',
-      lastName: 'Doe',
-      phone: '(123) 456-7890',
-      timeZone: 'Central Time (US & Canada)',
-      isPowerEnergyAlarmSuppressed: true
-    },
-    {
-      id: 2,
-      name: 'Jane Smith',
-      username: 'janesmith',
-      email: 'jane.smith@company.com',
-      role: 'Manager',
-      status: 'Active',
-      firstName: 'Jane',
-      lastName: 'Smith',
-      phone: '(123) 456-7891',
-      timeZone: 'Eastern Time (US & Canada)',
-      isPowerEnergyAlarmSuppressed: false
-    },
-    {
-      id: 3,
-      name: 'Robert Johnson',
-      username: 'rjohnson',
-      email: 'robert.johnson@company.com',
-      role: 'Developer',
-      status: 'Active',
-      firstName: 'Robert',
-      lastName: 'Johnson',
-      phone: '(123) 456-7892',
-      timeZone: 'Pacific Time (US & Canada)',
-      isPowerEnergyAlarmSuppressed: true
-    },
+          id: 1,
+          name: 'John Doe',
+          username: 'johndoe',
+          email: 'john.doe@company.com',
+          role: 'Administrator',
+          status: 'Active',
+          firstName: 'John',
+          lastName: 'Doe',
+          phone: '(123) 456-7890',
+          timeZone: 'Central Time (US & Canada)',
+          isPowerEnergyAlarmSuppressed: true
+        },
+        {
+          id: 2,
+          name: 'Jane Smith',
+          username: 'janesmith',
+          email: 'jane.smith@company.com',
+          role: 'Manager',
+          status: 'Active',
+          firstName: 'Jane',
+          lastName: 'Smith',
+          phone: '(123) 456-7891',
+          timeZone: 'Eastern Time (US & Canada)',
+          isPowerEnergyAlarmSuppressed: false
+        },
+        {
+          id: 3,
+          name: 'Robert Johnson',
+          username: 'rjohnson',
+          email: 'robert.johnson@company.com',
+          role: 'Developer',
+          status: 'Active',
+          firstName: 'Robert',
+          lastName: 'Johnson',
+          phone: '(123) 456-7892',
+          timeZone: 'Pacific Time (US & Canada)',
+          isPowerEnergyAlarmSuppressed: true
+        },
       ];
       this.saveToLocalStorage();
     }
