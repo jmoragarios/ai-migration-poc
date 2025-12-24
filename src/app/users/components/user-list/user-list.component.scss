@@ -1,0 +1,49 @@
+// Custom styles for the user list component
+.table {
+  th {
+    font-weight: 500;
+    color: #6c757d;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  td {
+    vertical-align: middle;
+  }
+
+  .badge {
+    font-weight: 500;
+    padding: 0.35em 0.65em;
+  }
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fa;
+  border-radius: 50%;
+  font-weight: 600;
+  color: #6c757d;
+}
+
+.btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+.dropdown-menu {
+  font-size: 0.875rem;
+
+  .bi {
+    width: 1.25em;
+    text-align: center;
+  }
+}
+
+.pagination {
+  margin-bottom: 0;
+}
