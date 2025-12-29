@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { User } from '../../models/user.model';
 import { UserService } from '../../services/user.service';
 import { ColDef, GridApi, GridReadyEvent } from 'ag-grid-community';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-user-list',
@@ -87,15 +88,23 @@ export class UserListComponent implements OnInit {
   // Load users data
   private loadUsers(): void {
     this.isLoading = true;
+    this.error = null;
     this.userService.getUsers().subscribe({
       next: (users) => {
-        this.rowData = users;
+        this.rowData = [...users]; // Create a new array reference to trigger change detection
+        if (this.gridApi) {
+          this.gridApi.setRowData(users); // Explicitly update the grid data
+          this.gridApi.sizeColumnsToFit(); // Resize columns to fit the grid
+        }
         this.isLoading = false;
       },
       error: (err) => {
         console.error('Error loading users:', err);
         this.error = 'Failed to load users. Please try again later.';
         this.isLoading = false;
+        if (this.gridApi) {
+          this.gridApi.showNoRowsOverlay();
+        }
       }
     });
   }
@@ -115,16 +124,36 @@ export class UserListComponent implements OnInit {
     this.router.navigate(['/users/new']);
   }
 
-  onDelete(userId: number): void {
-    if (confirm('Are you sure you want to delete this user?')) {
+  async onDelete(userId: number): Promise<void> {
+    const result = await Swal.fire({
+      title: 'Are you sure?',
+      text: 'You are about to delete this user. This action cannot be undone.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it!',
+      cancelButtonText: 'Cancel'
+    });
+
+    if (result.isConfirmed) {
       this.userService.deleteUser(userId).subscribe({
         next: () => {
           // Refresh the grid after successful deletion
           this.loadUsers();
+          Swal.fire(
+            'Deleted!',
+            'The user has been deleted successfully.',
+            'success'
+          );
         },
         error: (err) => {
           console.error('Error deleting user:', err);
-          alert('Failed to delete user. Please try again.');
+          Swal.fire(
+            'Error!',
+            'Failed to delete user. Please try again.',
+            'error'
+          );
         }
       });
     }
