@@ -83,48 +83,73 @@
       <div class="row mb-3">
         <div class="col-md-6">
           <label for="role" class="form-label">Role</label>
-          <select
-            class="form-select"
+          <ng-select
             id="role"
             formControlName="role"
+            [items]="roles"
+            bindLabel="name"
+            bindValue="id"
+            placeholder="Select a role"
+            [class.is-invalid]="userForm.get('role')?.invalid && userForm.get('role')?.touched"
+            [clearable]="false"
+            [searchable]="true"
+            dropdownPosition="auto"
+            class="form-control p-0 border-0"
             [ngClass]="{ 'is-invalid': userForm.get('role')?.invalid && userForm.get('role')?.touched }"
           >
-            <option value="">Select a role</option>
-            <option value="Administrator">Administrator</option>
-            <option value="Manager">Manager</option>
-            <option value="Developer">Developer</option>
-            <option value="Analyst">Analyst</option>
-          </select>
-          <div class="invalid-feedback">
+            <ng-template ng-label-tmp let-item="item">
+              {{ item?.name || item }}
+            </ng-template>
+          </ng-select>
+          <div class="invalid-feedback" *ngIf="userForm.get('role')?.invalid && userForm.get('role')?.touched">
             Please select a role.
           </div>
         </div>
         <div class="col-md-6">
           <label for="status" class="form-label">Status</label>
-          <select
-            class="form-select"
+          <ng-select
             id="status"
             formControlName="status"
+            [items]="statuses"
+            bindLabel="name"
+            bindValue="id"
+            placeholder="Select status"
+            [clearable]="false"
+            [searchable]="false"
+            dropdownPosition="auto"
+            class="form-control p-0 border-0"
           >
-            <option value="Active">Active</option>
-            <option value="Inactive">Inactive</option>
-          </select>
+            <ng-template ng-label-tmp let-item="item">
+              <span [class.text-success]="item?.id === 'Active'" [class.text-danger]="item?.id === 'Inactive'">
+                {{ item?.name || item }}
+              </span>
+            </ng-template>
+          </ng-select>
         </div>
       </div>
 
       <div class="row mb-3">
         <div class="col-md-6">
           <label for="timeZone" class="form-label">Time Zone</label>
-          <select
-            class="form-select"
+          <ng-select
             id="timeZone"
             formControlName="timeZone"
+            [items]="timeZones"
+            placeholder="Select a time zone"
+            [clearable]="false"
+            [searchable]="true"
+            dropdownPosition="auto"
+            class="form-control p-0 border-0"
             [ngClass]="{ 'is-invalid': userForm.get('timeZone')?.invalid && userForm.get('timeZone')?.touched }"
           >
-            <option value="">Select a time zone</option>
-            <option *ngFor="let tz of timeZones" [value]="tz">{{ tz }}</option>
-          </select>
-          <div class="invalid-feedback">
+            <ng-template ng-option-tmp let-item="item" let-index="index" let-search="searchTerm">
+              <i class="bi bi-clock me-2"></i>{{ item }}
+            </ng-template>
+            <ng-template ng-label-tmp let-item="item">
+              {{ item }}
+            </ng-template>
+          </ng-select>
+          <div class="invalid-feedback" *ngIf="userForm.get('timeZone')?.invalid && userForm.get('timeZone')?.touched">
             Please select a time zone.
           </div>
         </div>

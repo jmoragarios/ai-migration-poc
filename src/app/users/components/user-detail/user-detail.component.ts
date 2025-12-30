@@ -28,6 +28,18 @@ export class UserDetailComponent implements OnInit, OnDestroy {
     'Hawaii',
   ];
 
+  roles = [
+    { id: 'Administrator', name: 'Administrator' },
+    { id: 'Manager', name: 'Manager' },
+    { id: 'Developer', name: 'Developer' },
+    { id: 'Analyst', name: 'Analyst' }
+  ];
+
+  statuses = [
+    { id: 'Active', name: 'Active' },
+    { id: 'Inactive', name: 'Inactive' }
+  ];
+
   constructor(
     private fb: FormBuilder,
     private userService: UserService,

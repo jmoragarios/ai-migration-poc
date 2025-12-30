@@ -1,6 +1,9 @@
 /* Import Bootstrap */
 @import "bootstrap/scss/bootstrap";
 
+/* Import ng-select */
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
 /* Custom variables */
 :root {
   --primary-color: #198754; /* Bootstrap success color */
