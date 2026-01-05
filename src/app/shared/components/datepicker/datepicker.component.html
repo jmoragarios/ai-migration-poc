@@ -1,0 +1,33 @@
+<p-calendar #calendar
+  [(ngModel)]="internalDate"
+  [icon]="icon"
+  [id]="id"
+  [placeholder]="placeholder"
+  [dateFormat]="dateFormat"
+  [showIcon]="showIcon"
+  [showTime]="showTime"
+  [hourFormat]="hourFormat"
+  [minDate]="minDateValue"
+  [maxDate]="maxDateValue"
+  [disabled]="disabled"
+  [defaultDate]="internalDefaultDate || dateNow"
+  [required]="required"
+  [timeOnly]="timeOnly"
+  [styleClass]="customClass"
+  [hideOnDateTimeSelect]="!showTime"
+  [showOnFocus]="showOnFocus"
+  [appendTo]="'body'"
+  [readonlyInput]="readonlyInput"
+  [panelStyleClass]="datepickerId"
+  [hideTransitionOptions]="'0ms'"
+  [showTransitionOptions]="'0ms'"
+  (onClickOutside)="resetDate()"
+  (onSelect)="onSelect($event)"
+  (onShow)="onDatepickerShow()"
+  (onBlur)="validateInternalDateValue()"
+  (onInput)="onInput()">
+    <ng-template pTemplate="footer" *ngIf="showTime">
+        <button class="calendar-buttons" (click)="onCancel()">Cancel</button>
+        <button class="calendar-buttons" (click)="onSet()">Set</button>
+    </ng-template>
+</p-calendar>

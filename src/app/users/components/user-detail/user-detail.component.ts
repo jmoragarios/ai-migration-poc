@@ -47,14 +47,18 @@ export class UserDetailComponent implements OnInit, OnDestroy {
     private router: Router,
     private modalService: NgbModal
   ) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
     this.userForm = this.fb.group({
       firstName: ['', [Validators.required, Validators.minLength(2)]],
       lastName: ['', [Validators.required, Validators.minLength(2)]],
       email: ['', [Validators.required, Validators.email]],
       phone: ['', [Validators.required, Validators.pattern(/^\d{10}$/)]],
       timeZone: ['', Validators.required],
-      role: ['', Validators.required],
+      role: [null, Validators.required],
       status: ['Active', Validators.required],
+      startDate: [today, Validators.required],
       isPowerEnergyAlarmSuppressed: [false]
     });
   }

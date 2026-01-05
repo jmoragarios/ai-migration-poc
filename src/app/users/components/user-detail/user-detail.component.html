@@ -82,6 +82,25 @@
 
       <div class="row mb-3">
         <div class="col-md-6">
+          <label for="startDate" class="form-label">Start Date</label>
+          <lib-datepicker
+            id="startDate"
+            formControlName="startDate"
+            [showTime]="false"
+            [showIcon]="true"
+            [required]="true"
+            [class.is-invalid]="userForm.get('startDate')?.invalid && userForm.get('startDate')?.touched"
+            placeholder="Select start date"
+            class="w-100"
+          ></lib-datepicker>
+          <div class="invalid-feedback">
+            Please select a start date.
+          </div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-6">
           <label for="role" class="form-label">Role</label>
           <ng-select
             id="role"

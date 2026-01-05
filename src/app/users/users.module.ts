@@ -6,6 +6,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { AgGridModule } from 'ag-grid-angular';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { DatepickerModule } from '../shared/components/datepicker/datepicker.module';
 
 import { UserListComponent } from './components/user-list/user-list.component';
 import { UserDetailComponent } from './components/user-detail/user-detail.component';
@@ -28,6 +29,7 @@ const routes: Routes = [
     ReactiveFormsModule,
     NgbModule,
     AgGridModule,
+    DatepickerModule,
     NgSelectModule,
     RouterModule.forChild(routes)
   ],

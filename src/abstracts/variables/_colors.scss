@@ -1,0 +1,65 @@
+/*
+Important: The Greek alphabet should be used as a standard for naming colors.
+*/
+
+// Primary Colors
+$alpha-color: #64A70A;
+$beta-color: #337EC8;
+
+// Secondary Colors
+$gamma-color: #006B35;
+$delta-color: #B8C5B9;
+$epsilon-color: #003F6D;
+$zeta-color: #BFE7F7;
+$sigma-color: #9747FF;
+$tau-color: #D06F19;
+$upsilon-color: #CFEAAC;
+$phi-color: #3A0480;
+$chi-color: #D4B3FF;
+
+
+// Alerts Colors
+$eta-color: #D02F19;
+$theta-color: #EDAD12;
+
+// Gray Scale
+$iota-color: #161B21;
+$kappa-color: #35353A;
+$lambda-color: #C7C5C5;
+$mu-color: #ECECEC;
+$nu-color: #FAFAFA;
+$xi-color: #FFFFFF;
+
+// Dark Mode Colors
+$omicron-color: #F49B95;
+$pi-color: #F9DB6D;
+$rho-color: #1C1C1F;
+
+// Admin Colors
+$psi-color: #1461d2;
+
+// Backgrounds
+$beta-color-bg: rgba($beta-color, 0.3);
+$eta-color-bg: rgba($eta-color, 0.3);
+$theta-color-bg: rgba($theta-color, 0.3);
+$alpha-color-bg: rgba($alpha-color, 0.3);
+$kappa-color-bg: rgba($kappa-color, 0.3);
+$epsilon-color-bg: rgba($epsilon-color, 0.3);
+$lambda-color-bg: rgba($lambda-color, 0.3);
+$tau-color-bg: rgba($tau-color, 0.3);
+
+
+// Global Box Shadow
+$global-box-shadow: 1px 1px 4px 1px rgba(199, 197, 197, 0.48);
+$quick-actions-shadow: 0 1px 3px 0 rgb(0 0 0 / 16%), 0 1px 5px 0 rgb(0 0 0 / 23%);
+$box-shadow-market-item: 0 1px 0 0 rgba(0, 0, 0, 0.06);
+
+// Ag-Grid Colors
+$ag-grid-balham-light-light: $xi-color;
+$ag-grid-balham-light-dark: #f3f4f5;
+
+$ag-grid-balham-dark-light: #2d3436;
+$ag-grid-balham-dark-dark: #212628;
+
+$ag-grid-border-light-color: #dde2eb;
+$ag-grid-border-dark-color: rgba(88, 86, 82, 0.5);
