@@ -70,10 +70,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "ai-test:build:production"
+              "buildTarget": "ai-test:build:production"
             },
             "development": {
-              "browserTarget": "ai-test:build:development"
+              "buildTarget": "ai-test:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -81,7 +81,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "ai-test:build"
+            "buildTarget": "ai-test:build"
           }
         },
         "test": {
