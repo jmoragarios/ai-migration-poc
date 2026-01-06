@@ -198,5 +198,26 @@
         </button>
       </div>
     </form>
+
+    <!-- Debug Section for Form Changes -->
+    <div class="mt-5 border-top pt-3" *ngIf="!isLoading">
+      <h6 class="text-muted mb-3">Form Change Tracking</h6>
+      <div class="row">
+        <div class="col-12 mb-2">
+          <div class="card bg-light">
+            <div class="card-body p-3">
+              <div class="row">
+                <div class="col-md-4">
+                  <p class="mb-1"><strong>Change Count:</strong> {{ formChangeCount }}</p>
+                </div>
+                <div class="col-md-8">
+                  <p class="mb-1"><strong>Last Change:</strong> {{ lastFormValue | json }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>

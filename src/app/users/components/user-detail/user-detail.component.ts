@@ -2,7 +2,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Subscription } from 'rxjs';
+import { BehaviorSubject, Subscription, debounceTime, distinctUntilChanged, map } from 'rxjs';
 import { UserService } from '../../services/user.service';
 import { User } from '../../models/user.model';
 
@@ -18,6 +18,11 @@ export class UserDetailComponent implements OnInit, OnDestroy {
   isLoading = false;
   error: string | null = null;
   private subscription = new Subscription();
+
+  // BehaviorSubject to track form value changes
+  private formChanges$ = new BehaviorSubject<any>(null);
+  formChangeCount = 0;
+  lastFormValue: any = null;
 
   timeZones: string[] = [
     'Eastern Time (US & Canada)',
@@ -71,9 +76,42 @@ export class UserDetailComponent implements OnInit, OnDestroy {
     if (this.isEditMode && this.userId) {
       this.loadUser(this.userId);
     }
+
+    // Subscribe to form value changes
+    this.setupFormChangeTracking();
+  }
+
+  private setupFormChangeTracking(): void {
+    // Track form changes with debounce and distinct until changed
+    this.subscription.add(
+      this.userForm.valueChanges.pipe(
+        debounceTime(500), // Wait for 500ms pause in events
+        distinctUntilChanged((prev, curr) =>
+          JSON.stringify(prev) === JSON.stringify(curr)
+        ),
+        map(value => {
+          this.formChangeCount++;
+          this.lastFormValue = JSON.parse(JSON.stringify(value));
+          return value;
+        })
+      ).subscribe(value => {
+        this.formChanges$.next(value);
+      })
+    );
+
+    // Subscribe to the form changes subject
+    this.subscription.add(
+      this.formChanges$.pipe(
+        distinctUntilChanged()
+      ).subscribe(value => {
+        console.log('Form changed (debounced):', value);
+      })
+    );
   }
 
   ngOnDestroy(): void {
+    // Complete the BehaviorSubject to avoid memory leaks
+    this.formChanges$.complete();
     this.subscription.unsubscribe();
   }
 
