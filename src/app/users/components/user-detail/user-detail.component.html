@@ -1,223 +1,159 @@
-<div class="card">
-  <div class="card-header">
-    <h5 class="mb-0">
+<mat-card class="user-detail-card">
+  <mat-card-header>
+    <mat-card-title>
       {{ isEditMode ? 'Edit User' : 'Create New User' }}
-    </h5>
-  </div>
-  <div class="card-body">
+    </mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
     <!-- Loading State -->
-    <div *ngIf="isLoading" class="text-center py-4">
-      <div class="spinner-border text-primary" role="status">
-        <span class="visually-hidden">Loading...</span>
-      </div>
-      <p class="mt-2 mb-0">{{ isEditMode ? 'Loading user data...' : 'Creating user...' }}</p>
+    <div *ngIf="isLoading" class="loading-container">
+      <mat-spinner diameter="40"></mat-spinner>
+      <p>{{ isEditMode ? 'Loading user data...' : 'Creating user...' }}</p>
     </div>
 
     <!-- Error Message -->
-    <div *ngIf="error" class="alert alert-danger" role="alert">
-      <i class="bi bi-exclamation-triangle-fill me-2"></i>
-      {{ error }}
+    <div *ngIf="error" class="error-message">
+      <mat-icon color="warn">error</mat-icon>
+      <span>{{ error }}</span>
     </div>
 
     <!-- User Form -->
-    <form *ngIf="!isLoading" [formGroup]="userForm" (ngSubmit)="onSubmit()">
-      <div class="row mb-3">
-        <div class="col-md-6">
-          <label for="firstName" class="form-label">First Name</label>
-          <input
-            type="text"
-            class="form-control"
-            id="firstName"
-            formControlName="firstName"
-            [ngClass]="{ 'is-invalid': userForm.get('firstName')?.invalid && userForm.get('firstName')?.touched }"
-          >
-          <div class="invalid-feedback">
-            Please enter a valid first name (min 2 characters).
-          </div>
-        </div>
-        <div class="col-md-6">
-          <label for="lastName" class="form-label">Last Name</label>
-          <input
-            type="text"
-            class="form-control"
-            id="lastName"
-            formControlName="lastName"
-            [ngClass]="{ 'is-invalid': userForm.get('lastName')?.invalid && userForm.get('lastName')?.touched }"
-          >
-          <div class="invalid-feedback">
-            Please enter a valid last name (min 2 characters).
-          </div>
-        </div>
+    <form *ngIf="!isLoading" [formGroup]="userForm" (ngSubmit)="onSubmit()" class="user-form">
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>First Name</mat-label>
+          <input matInput formControlName="firstName" required>
+          <mat-error *ngIf="userForm.get('firstName')?.hasError('required')">
+            First name is required
+          </mat-error>
+          <mat-error *ngIf="userForm.get('firstName')?.hasError('minlength')">
+            First name must be at least 2 characters
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Last Name</mat-label>
+          <input matInput formControlName="lastName" required>
+          <mat-error *ngIf="userForm.get('lastName')?.hasError('required')">
+            Last name is required
+          </mat-error>
+          <mat-error *ngIf="userForm.get('lastName')?.hasError('minlength')">
+            Last name must be at least 2 characters
+          </mat-error>
+        </mat-form-field>
       </div>
 
-      <div class="row mb-3">
-        <div class="col-md-6">
-          <label for="email" class="form-label">Email</label>
-          <input
-            type="email"
-            class="form-control"
-            id="email"
-            formControlName="email"
-            [ngClass]="{ 'is-invalid': userForm.get('email')?.invalid && userForm.get('email')?.touched }"
-          >
-          <div class="invalid-feedback">
-            Please enter a valid email address.
-          </div>
-        </div>
-        <div class="col-md-6">
-          <label for="phone" class="form-label">Phone</label>
-          <input
-            type="tel"
-            class="form-control"
-            id="phone"
-            formControlName="phone"
-            placeholder="1234567890"
-            [ngClass]="{ 'is-invalid': userForm.get('phone')?.invalid && userForm.get('phone')?.touched }"
-          >
-          <div class="invalid-feedback">
-            Please enter a valid 10-digit phone number.
-          </div>
-        </div>
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" required>
+          <mat-error *ngIf="userForm.get('email')?.hasError('required')">
+            Email is required
+          </mat-error>
+          <mat-error *ngIf="userForm.get('email')?.hasError('email')">
+            Please enter a valid email address
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Phone</mat-label>
+          <input matInput type="tel" formControlName="phone" placeholder="1234567890" required>
+          <mat-error *ngIf="userForm.get('phone')?.hasError('required')">
+            Phone is required
+          </mat-error>
+          <mat-error *ngIf="userForm.get('phone')?.hasError('pattern')">
+            Please enter a valid 10-digit phone number
+          </mat-error>
+        </mat-form-field>
       </div>
 
-      <div class="row mb-3">
-        <div class="col-md-6">
-          <label for="startDate" class="form-label">Start Date</label>
-          <lib-datepicker
-            id="startDate"
-            formControlName="startDate"
-            [showTime]="false"
-            [showIcon]="true"
-            [required]="true"
-            [class.is-invalid]="userForm.get('startDate')?.invalid && userForm.get('startDate')?.touched"
-            placeholder="Select start date"
-            class="w-100"
-          ></lib-datepicker>
-          <div class="invalid-feedback">
-            Please select a start date.
-          </div>
-        </div>
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Start Date</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="startDate" required>
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          <mat-error *ngIf="userForm.get('startDate')?.hasError('required')">
+            Start date is required
+          </mat-error>
+        </mat-form-field>
       </div>
 
-      <div class="row mb-3">
-        <div class="col-md-6">
-          <label for="role" class="form-label">Role</label>
-          <ng-select
-            id="role"
-            formControlName="role"
-            [items]="roles"
-            bindLabel="name"
-            bindValue="id"
-            placeholder="Select a role"
-            [class.is-invalid]="userForm.get('role')?.invalid && userForm.get('role')?.touched"
-            [clearable]="false"
-            [searchable]="true"
-            dropdownPosition="auto"
-            class="form-control p-0 border-0"
-            [ngClass]="{ 'is-invalid': userForm.get('role')?.invalid && userForm.get('role')?.touched }"
-          >
-            <ng-template ng-label-tmp let-item="item">
-              {{ item?.name || item }}
-            </ng-template>
-          </ng-select>
-          <div class="invalid-feedback" *ngIf="userForm.get('role')?.invalid && userForm.get('role')?.touched">
-            Please select a role.
-          </div>
-        </div>
-        <div class="col-md-6">
-          <label for="status" class="form-label">Status</label>
-          <ng-select
-            id="status"
-            formControlName="status"
-            [items]="statuses"
-            bindLabel="name"
-            bindValue="id"
-            placeholder="Select status"
-            [clearable]="false"
-            [searchable]="false"
-            dropdownPosition="auto"
-            class="form-control p-0 border-0"
-          >
-            <ng-template ng-label-tmp let-item="item">
-              <span [class.text-success]="item?.id === 'Active'" [class.text-danger]="item?.id === 'Inactive'">
-                {{ item?.name || item }}
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Role</mat-label>
+          <mat-select formControlName="role" required>
+            <mat-option *ngFor="let role of roles" [value]="role.id">
+              {{ role.name }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="userForm.get('role')?.hasError('required')">
+            Please select a role
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status">
+            <mat-option *ngFor="let status of statuses" [value]="status.id">
+              <span [class.text-success]="status.id === 'Active'" [class.text-danger]="status.id === 'Inactive'">
+                {{ status.name }}
               </span>
-            </ng-template>
-          </ng-select>
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Time Zone</mat-label>
+          <mat-select formControlName="timeZone" required>
+            <mat-option *ngFor="let tz of timeZones" [value]="tz">
+              <mat-icon>schedule</mat-icon>
+              {{ tz }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="userForm.get('timeZone')?.hasError('required')">
+            Please select a time zone
+          </mat-error>
+        </mat-form-field>
+
+        <div class="checkbox-container">
+          <mat-slide-toggle formControlName="isPowerEnergyAlarmSuppressed">
+            Suppress Power/Energy Alarms
+          </mat-slide-toggle>
         </div>
       </div>
 
-      <div class="row mb-3">
-        <div class="col-md-6">
-          <label for="timeZone" class="form-label">Time Zone</label>
-          <ng-select
-            id="timeZone"
-            formControlName="timeZone"
-            [items]="timeZones"
-            placeholder="Select a time zone"
-            [clearable]="false"
-            [searchable]="true"
-            dropdownPosition="auto"
-            class="form-control p-0 border-0"
-            [ngClass]="{ 'is-invalid': userForm.get('timeZone')?.invalid && userForm.get('timeZone')?.touched }"
-          >
-            <ng-template ng-option-tmp let-item="item" let-index="index" let-search="searchTerm">
-              <i class="bi bi-clock me-2"></i>{{ item }}
-            </ng-template>
-            <ng-template ng-label-tmp let-item="item">
-              {{ item }}
-            </ng-template>
-          </ng-select>
-          <div class="invalid-feedback" *ngIf="userForm.get('timeZone')?.invalid && userForm.get('timeZone')?.touched">
-            Please select a time zone.
-          </div>
-        </div>
-        <div class="col-md-6 d-flex align-items-end">
-          <div class="form-check form-switch">
-            <input
-              class="form-check-input"
-              type="checkbox"
-              role="switch"
-              id="isPowerEnergyAlarmSuppressed"
-              formControlName="isPowerEnergyAlarmSuppressed"
-            >
-            <label class="form-check-label" for="isPowerEnergyAlarmSuppressed">
-              Suppress Power/Energy Alarms
-            </label>
-          </div>
-        </div>
-      </div>
-
-      <div class="d-flex justify-content-end gap-2">
-        <button type="button" class="btn btn-outline-secondary" (click)="onCancel()">
+      <div class="form-actions">
+        <button type="button" mat-button (click)="onCancel()">
           Cancel
         </button>
-        <button type="submit" class="btn btn-primary" [disabled]="userForm.invalid || isLoading">
-          <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+        <button type="submit" mat-raised-button color="primary" [disabled]="userForm.invalid || isLoading">
+          <mat-spinner *ngIf="isLoading" diameter="20" class="button-spinner"></mat-spinner>
           {{ isEditMode ? 'Update User' : 'Create User' }}
         </button>
       </div>
     </form>
 
     <!-- Debug Section for Form Changes -->
-    <div class="mt-5 border-top pt-3" *ngIf="!isLoading">
-      <h6 class="text-muted mb-3">Form Change Tracking</h6>
-      <div class="row">
-        <div class="col-12 mb-2">
-          <div class="card bg-light">
-            <div class="card-body p-3">
-              <div class="row">
-                <div class="col-md-4">
-                  <p class="mb-1"><strong>Change Count:</strong> {{ formChangeCount }}</p>
-                </div>
-                <div class="col-md-8">
-                  <p class="mb-1"><strong>Last Change:</strong> {{ lastFormValue | json }}</p>
-                </div>
-              </div>
-            </div>
-          </div>
+    <mat-expansion-panel *ngIf="!isLoading" class="debug-panel">
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          Form Change Tracking
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      
+      <div class="debug-content">
+        <div class="debug-row">
+          <strong>Change Count:</strong> {{ formChangeCount }}
+        </div>
+        <div class="debug-row">
+          <strong>Last Change:</strong>
+          <pre>{{ lastFormValue | json }}</pre>
         </div>
       </div>
-    </div>
-  </div>
-</div>
+    </mat-expansion-panel>
+  </mat-card-content>
+</mat-card>

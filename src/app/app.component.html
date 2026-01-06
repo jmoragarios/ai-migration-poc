@@ -1,15 +1,12 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-      <div class="container">
-        <a class="navbar-brand" [routerLink]="['/']">User Management</a>
-        <div class="collapse navbar-collapse">
-          <ul class="navbar-nav me-auto">
-            <li class="nav-item">
-              <a class="nav-link" routerLink="/users" routerLinkActive="active">Users</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-    <div class="container mt-4">
-      <router-outlet></router-outlet>
-    </div>
+<mat-toolbar color="primary">
+  <span>
+    <a mat-button routerLink="/" class="toolbar-brand">User Management</a>
+  </span>
+  <span class="spacer"></span>
+  <nav>
+    <a mat-button routerLink="/users" routerLinkActive="active">Users</a>
+  </nav>
+</mat-toolbar>
+<div class="container">
+  <router-outlet></router-outlet>
+</div>

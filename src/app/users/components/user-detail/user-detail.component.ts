@@ -1,7 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { BehaviorSubject, Subscription, debounceTime, distinctUntilChanged, map } from 'rxjs';
 import { UserService } from '../../services/user.service';
 import { User } from '../../models/user.model';
@@ -49,8 +48,7 @@ export class UserDetailComponent implements OnInit, OnDestroy {
     private fb: FormBuilder,
     private userService: UserService,
     private route: ActivatedRoute,
-    private router: Router,
-    private modalService: NgbModal
+    private router: Router
   ) {
     const today = new Date();
     today.setHours(0, 0, 0, 0);

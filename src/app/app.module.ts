@@ -4,7 +4,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { MaterialModule } from './shared/material.module';
 import { AgGridModule } from 'ag-grid-angular';
 
 @NgModule({
@@ -14,7 +14,7 @@ import { AgGridModule } from 'ag-grid-angular';
   imports: [
     BrowserModule,
     AppRoutingModule,
-    NgbModule,
+    MaterialModule,
     AgGridModule,
     BrowserAnimationsModule
   ],
