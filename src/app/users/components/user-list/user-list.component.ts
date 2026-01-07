@@ -33,7 +33,7 @@ export class UserListComponent implements OnInit {
       sortable: true,
       filter: true,
       width: 120,
-      cellClass: params => params.value === 'Active' ? 'text-success fw-bold' : 'text-secondary'
+      cellClass: params => params.value === 'Active' ? 'text-success' : 'text-danger'
     },
     {
       headerName: 'Actions',
@@ -41,16 +41,36 @@ export class UserListComponent implements OnInit {
       width: 150,
       cellRenderer: (params: any) => {
         const div = document.createElement('div');
-        div.className = 'btn-group btn-group-sm';
+        div.className = 'action-buttons';
+        div.style.display = 'flex';
+        div.style.gap = '8px';
 
         const editBtn = document.createElement('button');
-        editBtn.className = 'btn btn-outline-primary me-2';
-        editBtn.innerHTML = '<i class="bi bi-pencil"></i>';
+        editBtn.className = 'mat-icon-button mat-button-base';
+        editBtn.style.minWidth = '40px';
+        editBtn.style.height = '40px';
+        editBtn.style.borderRadius = '50%';
+        editBtn.style.border = 'none';
+        editBtn.style.background = 'transparent';
+        editBtn.style.cursor = 'pointer';
+        editBtn.style.display = 'flex';
+        editBtn.style.alignItems = 'center';
+        editBtn.style.justifyContent = 'center';
+        editBtn.innerHTML = '<span class="material-icons" style="font-size: 18px; color: #1976d2;">edit</span>';
         editBtn.addEventListener('click', () => this.onEdit(params.value));
 
         const deleteBtn = document.createElement('button');
-        deleteBtn.className = 'btn btn-outline-danger';
-        deleteBtn.innerHTML = '<i class="bi bi-trash"></i>';
+        deleteBtn.className = 'mat-icon-button mat-button-base';
+        deleteBtn.style.minWidth = '40px';
+        deleteBtn.style.height = '40px';
+        deleteBtn.style.borderRadius = '50%';
+        deleteBtn.style.border = 'none';
+        deleteBtn.style.background = 'transparent';
+        deleteBtn.style.cursor = 'pointer';
+        deleteBtn.style.display = 'flex';
+        deleteBtn.style.alignItems = 'center';
+        deleteBtn.style.justifyContent = 'center';
+        deleteBtn.innerHTML = '<span class="material-icons" style="font-size: 18px; color: #d32f2f;">delete</span>';
         deleteBtn.addEventListener('click', () => this.onDelete(params.value));
 
         div.appendChild(editBtn);
