@@ -33,6 +33,7 @@
               "node_modules/bootstrap-icons/font/bootstrap-icons.css",
               "node_modules/ag-grid-community/styles/ag-grid.css",
               "node_modules/ag-grid-community/styles/ag-theme-alpine.css",
+              "node_modules/ngx-ui-switch/ui-switch.component.scss",
               "src/styles.scss"
             ],
             "scripts": [
@@ -101,6 +102,7 @@
               "node_modules/bootstrap-icons/font/bootstrap-icons.css",
               "node_modules/ag-grid-community/styles/ag-grid.css",
               "node_modules/ag-grid-community/styles/ag-theme-alpine.css",
+              "node_modules/ngx-ui-switch/ui-switch.component.css",
               "src/styles.scss"
             ],
             "scripts": [

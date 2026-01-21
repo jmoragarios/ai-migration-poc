@@ -6,6 +6,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { AgGridModule } from 'ag-grid-angular';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { UiSwitchModule } from 'ngx-ui-switch';
 import { DatepickerModule } from '../shared/components/datepicker/datepicker.module';
 
 import { UserListComponent } from './components/user-list/user-list.component';
@@ -31,6 +32,7 @@ const routes: Routes = [
     AgGridModule,
     DatepickerModule,
     NgSelectModule,
+    UiSwitchModule,
     RouterModule.forChild(routes)
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
